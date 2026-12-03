@@ -1,13 +1,12 @@
-# Maintainer: Panda <panda@bredos.org>
+# Maintainer: Bill Sideris <bill88t@feline.gr>
 
 pkgname=aic8800-firmware
 pkgver=20$(date +%y%m%d)
 pkgrel=1
 pkgdesc="Firmware for the AIC8800-D80 WiFi/Bluetooth module"
 arch=('any')
-url="https://bredos.org/"
+url="https://beryllium.gr/"
 license=('Unknown')
-depends=('aic8800-dkms')
 source=("aic8800D80.zip"
         "10-aic8800.conf")
 md5sums=('0eba0b52eb9efc4fd368bc5f0ff17cc8'
