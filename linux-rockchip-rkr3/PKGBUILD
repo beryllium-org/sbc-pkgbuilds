@@ -6,7 +6,7 @@ _kernel=linux-rockchip-rkr3
 pkgbase=$_kernel
 pkgname=("${pkgbase}-headers" $pkgbase)
 pkgver=6.1.75
-pkgrel=34
+pkgrel=35
 epoch=3
 arch=('aarch64')
 license=('GPL2')
@@ -23,8 +23,8 @@ source=(git+https://github.com/beryllium-org/linux-beryllium.git#branch=rk6.1-rk
         'beryllium-update-dtbs')
 sha256sums=('SKIP'
             'e1172898719b095861d7e8353977524741db5e9f4aa191ae7502a98d6cefbfa7'
-            '00427755599e9aab41af1db6562d1cf2e279fa31857e52217013b7df7e8525af'
-            '135748cdd326dd825227b1506759b8cdb33138f24b8c8b598849724bab376797'
+            'ce492190f9cd80cf8daa5500f89bb912fa5378d08146c35181ac4f1e4b7e24dd'
+            '110b387d2dd704cd9d19dfc6a797c45cba8ecf2387ee5d9a8bf9fa82b3c5b243'
             '97e46ab2f8e977aec001f23f96411056f448e96c7ce698f4a007c14ebaff9218')
 prepare() {
   cd linux-beryllium
