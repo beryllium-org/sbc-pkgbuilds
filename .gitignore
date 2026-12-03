@@ -36,3 +36,7 @@ linux/linux-beryllium
 linux*/linux-beryllium
 linux*/linux/
 plymouth/plymouth
+grub/*.patch
+grub/gnulib
+grub/grub
+grub/unifont-*.gz
