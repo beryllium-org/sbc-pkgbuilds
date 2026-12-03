@@ -1,9 +1,9 @@
 # GRUB boot loader configuration
 
 GRUB_DEFAULT=0
-GRUB_TIMEOUT=5
-GRUB_DISTRIBUTOR="BredOS"
-GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet"
+GRUB_TIMEOUT=3
+GRUB_DISTRIBUTOR="Beryllium OS"
+GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet splash plymouth.ignore-serial-consoles"
 GRUB_CMDLINE_LINUX=""
 
 # Uncomment to enable dtb loading path automatically gets pre appended with
