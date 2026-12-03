@@ -1,4 +1,4 @@
-# Maintainer: Panda <panda@bredos.org>
+# Maintainer: Bill Sideris <bill88t@feline.gr>
 
 pkgbase=rock5-post-install
 pkgname=('rock5a-post-install' 'rock5b-post-install' 'rock5bp-post-install' 'rock5c-post-install' 'rock5c-mainline-post-install' 'rock5d-post-install' 'rock5itx-post-install' 'cm5-post-install' 'nx5-post-install' 'rock5t-post-install')
@@ -6,7 +6,7 @@ pkgver=20$(date +%y%m%d)
 pkgrel=1
 pkgdesc="Fixes for Radxa Rock 5 devices"
 arch=('aarch64')
-url="https://www.bredos.org"
+url="https://beryllium.gr"
 install=$pkgbase.install
 license=('GPL')
 source=('50-suspend-state.conf'
