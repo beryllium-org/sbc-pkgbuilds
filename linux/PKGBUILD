@@ -5,7 +5,7 @@ _srcname=7.4-rc7
 _kernelname=${pkgbase#linux}
 _desc="AArch64 multi-platform"
 pkgver=7.4_rc7
-pkgrel=1
+pkgrel=2
 arch=('aarch64')
 url="http://www.kernel.org/"
 license=('GPL2')
@@ -15,8 +15,8 @@ source=("git+https://github.com/beryllium-org/linux-beryllium.git#branch=${_srcn
         'config'
         'linux.preset')
 md5sums=('SKIP'
-         'd182953cf7a797517f50a5cfd3718cbd'
-         'c9d4e392555b77034e24e9f87c5ff0b3')
+         '5c5c43399d8a799ebbd56d7c3ec2c3a3'
+         '33ba82001fca579d43172a6db25d6aca')
 
 prepare() {
   cd linux-beryllium
