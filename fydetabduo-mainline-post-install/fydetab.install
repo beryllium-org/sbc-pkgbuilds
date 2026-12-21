@@ -1,0 +1,8 @@
+post_install() {
+    systemctl enable bluetooth.service
+    systemctl enable --now touchegg.service || true
+}
+
+post_upgrade() {
+    post_install
+}

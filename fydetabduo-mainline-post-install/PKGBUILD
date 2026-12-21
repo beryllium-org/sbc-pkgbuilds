@@ -1,0 +1,38 @@
+# Maintainer: Bill Sideris <bill88t@feline.gr>
+
+pkgname=fydetabduo-mainline-post-install
+pkgver=20$(date +%y%m%d)
+pkgrel=1
+pkgdesc="FydeTab Duo integration for mainline kernels"
+conflicts=('fydetabduo-post-install')
+provides=('fydetabduo-post-install')
+arch=('any')
+url="https://beryllium.gr"
+license=('GPL')
+depends=('iwd' 'ap6275p-firmware' 'iio-sensor-proxy')
+optdepends=('touchegg')
+install=fydetab.install
+source=('50-enable-screen-rotate.conf'
+        '90-fydetab.hwdb'
+        'https://github.com/openFyde/overlay-fydetab_duo-openfyde/raw/r120-dev/chromeos-base/chromeos-bsp-fydetab_duo-openfyde/files/firmware/Himax_firmware.bin'
+        '99-fydetab-duo.quirks')
+sha256sums=('83f7c45531645efa6c9d9cade152e80620c1864608ad3349917b3998978fb238'
+            '36b5a7bcffc598d22136f920478e47592fbf6e8396ddb4eef4636652b4007e6b'
+            'cf4a7fcd770d4c176128257a1a63360bc0b4da5bb85a46f61cff88aff9d02537'
+            'fb13e518b931ac67458ba60f8c17b747fa00b5be020f2a4f2ab8f690d2d93bb5')
+
+package() {
+
+    install -Dm644 "${srcdir}/50-enable-screen-rotate.conf" "${pkgdir}/etc/systemd/system/iio-sensor-proxy.service.d/50-enable-screen-rotate.conf"
+
+
+    mkdir -p "${pkgdir}/usr/lib/firmware/"
+    install -Dm644 "${srcdir}/Himax_firmware.bin" "${pkgdir}/usr/lib/firmware/Himax_firmware.bin"
+
+    mkdir -p "${pkgdir}/usr/lib/udev/hwdb.d"
+    install -Dm644 "${srcdir}/90-fydetab.hwdb" "${pkgdir}/usr/lib/udev/hwdb.d/"
+
+    mkdir -p "${pkgdir}/usr/share/libinput/"
+    install -Dm644 "${srcdir}/99-fydetab-duo.quirks" "${pkgdir}/usr/share/libinput/99-fydetab-duo.quirks"
+}
+
