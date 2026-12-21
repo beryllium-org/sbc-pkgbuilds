@@ -30,6 +30,14 @@ package() {
     install -m644 "${srcdir}/firmware/ap6275p/nvram_AP6275P.txt" "${pkgdir}/usr/lib/firmware/ap6275p/nvram_ap6275p.txt"
     install -m644 "${srcdir}/firmware/ap6275p/config.txt" "${pkgdir}/usr/lib/firmware/ap6275p/"
 
+    # Mainline brcmfmac and hci_bcm use the brcm firmware namespace.
+    local brcm="${pkgdir}/usr/lib/firmware/brcm"
+    install -dm755 "$brcm"
+    ln -s ../ap6275p/fw_bcm43752a2_pcie_ag.bin "$brcm/brcmfmac43752-pcie.bin"
+    ln -s ../ap6275p/nvram_AP6275P.txt "$brcm/brcmfmac43752-pcie.txt"
+    ln -s ../ap6275p/clm_bcm43752a2_pcie_ag.blob "$brcm/brcmfmac43752-pcie.clm_blob"
+    ln -s ../ap6275p/BCM4362A2.hcd "$brcm/BCM4362A2.hcd"
+
     install -Dm755 "$srcdir/hciattach" "$pkgdir/usr/bin/hciattach"
     install -Dm755 "$srcdir/brcm_patchram_plus" "$pkgdir/usr/bin/brcm_patchram_plus"
     install -Dm755 "$srcdir/bluetooth-fix" "$pkgdir/usr/bin/bluetooth-fix"
