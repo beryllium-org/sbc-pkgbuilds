@@ -1,14 +1,15 @@
 pkgbase=edk2-rk3588
-devices=('edge2' 'fydetab-duo' 'indiedroid-nova' 'itx-3588j' 'orangepi-5plus' 'orangepi-5' 'orangepi-5-ultra' 'orangepi-5-max' 'r58-mini' 'r58x' 'rock-5-itx' 'rock-5a' 'rock-5bplus' 'rock-5b' 'station-m3')
+devices=('aio-3588q' 'blade3' 'edge2' 'fydetab-duo' 'h88k' 'indiedroid-nova' 'itx-3588j' 'nanopc-cm3588-nas' 'nanopc-t6' 'nanopi-m6' 'nanopi-r6c' 'nanopi-r6s' 'orangepi-5-max' 'orangepi-5-ultra' 'orangepi-5plus' 'orangepi-5' 'powerstation-6' 'r58-mini' 'r58x' 'radxa-cm5' 'roc-rk3588s-pc' 'rock-5-itx' 'rock-5a' 'rock-5bplus' 'rock-5b' 'rock-5c' 'rock-5t' 'station-m3')
 for device in "${devices[@]}"; do
   pkgname+=("${device}-uefi")
 done
 pkgname+=('edk2-rk3588-devel')
-pkgver=1.1.1
+epoch=1 # T_T
+pkgver=1.1.0.4
 pkgrel=1
 pkgdesc="EDK2 UEFI firmware for RK3588 devices"
 arch=('any')
-url="https://github.com/BredOS/edk2-rk3588"
+url="https://github.com/beryllium-org/edk2-rk3588"
 install=$pkgbase.install
 license=('BSD')
 # https://github.com/BredOS/edk2-rk3588/releases/download/v$pkgver/orangepi-5plus_UEFI_Release_v$pkgver.img"
@@ -16,19 +17,34 @@ for device in "${devices[@]}"; do
   source+=("${url}/releases/download/v${pkgver}/${device}_UEFI_Release_v${pkgver}.img")
 done
 
-md5sums=('c94e69e0e77e7df9bcb30b2b0032875c'
-         '599504159361803b868985c5e8fe1d0a'
-         '4c24c8d9076af2d8d35a9aaa50676e1e'
-         '2285d692ad3fd91d4094f4f00d2df68a'
-         'bae5129e89264531f99a57e096f8ff2b'
-         'a902d1fe3102cf3eeaad229a56c85ff3'
-         '5b19da337e391a410cd55f8dfff4de1b'
-         '10a2b5ca051ec67e9d0542e3397206b7'
-         'caa482679855521c298fc32c5da490fe'
-         '73cfe40b7b01290d70eb00a5046efe48'
-         '9ea2e6b0bba4bbaa917dc67e55b7b7c0'
-         '680c8b4bd0bec31bd8b8000abeca243b'
-         '2e90dfbce049c3ad151e69b2312804f9')
+md5sums=('56bebd6d364f6f91cf8fd503da685e20'
+         'c0d88d2f29c16ccb994f393bd3ac0b73'
+         '22cd3b974533699f00330e0b3eef1702'
+         'dc6c9eb6d2d782a8bad146a21e51d07d'
+         '5e9d7bcb109a6c9d3f8989b86406c1f8'
+         'f65f9ff93f6cc7e76e48c222006baa26'
+         'f3aa9a8546faa405ef3712ed05a8b458'
+         '6fdc0549542a108218731451d141bd1b'
+         'b22d39133892d1749ab942838d89c468'
+         '71301cbdd41bd8736d3eed664c75ece4'
+         'f948551586fbfad766b67dbc94bf6099'
+         'f65e7addebff39e8141964960b2f193c'
+         '29344f0b4bcf90071e27da378a588442'
+         'b85fb44be603c3dbce7c889d6d299319'
+         '1f57ebfd17e95f659db0e3879d246a6d'
+         '27ec6f51433b6422669986d10f61a79c'
+         '1251379b172a940b6460da47beaf3780'
+         '3feb0b55a34ac016f8c82d795cb8bd9f'
+         'a19daa1dc53c7ef773a434c4bc8cf0bc'
+         '3747efae7db3cc8fa9518347b15aedc6'
+         '3a50e21f89dfeece31566ee8a1a97a73'
+         '8340c6928746cd9745615d3f9166e938'
+         'd69bc76737f0f664cd011eeca76e51a4'
+         'c24afe58e591cd203ace6c485b616b4a'
+         '6ffecce2d8dec7b1fc10ddb5c3ec595e'
+         'ccc58db3279471579838374252d05662'
+         'a070b12c9d70c42dd6566886dc807d60'
+         '935fda34917c57867c67555e6fa5189b')
 
 
 package_device() {
